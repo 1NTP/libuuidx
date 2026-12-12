@@ -1,12 +1,12 @@
-# libuuidx - UUID Generator Library
+# libuuidx - UUID 생성 라이브러리
 
-## 1. Project Introduction
+## 1. 프로젝트 소개
 
 libuuidx는 UUID(Universally Unique Identifier)를 생성하기 위한 C 기반 Linux 라이브러리입니다.
 
-UUID v4 규격을 기반으로 식별자를 생성하며, 정적 라이브러리(Static Library), 공유 라이브러리(Shared Library), 런타임 동적 로딩(Runtime Dynamic Loading)을 지원합니다.
+UUID v4 규격에 따라 식별자를 생성하며, 정적 라이브러리(Static Library), 공유 라이브러리(Shared Library), 런타임 동적 로딩(Runtime Dynamic Loading)을 지원합니다.
 
-## 2. Features
+## 2. 주요 기능
 
 - UUID v4 생성
 - UUID 문자열 반환
@@ -14,15 +14,15 @@ UUID v4 규격을 기반으로 식별자를 생성하며, 정적 라이브러리
 - 공유 라이브러리(.so) 지원
 - 런타임 동적 로딩 지원 (dlopen, dlsym)
 
-## 3. Development Environment
+## 3. 개발 환경
 
-- OS: Linux (Ubuntu)
-- Language: C
-- Compiler: GCC
-- Build Tool: GNU ar
-- Library Format: .a, .so
+- 운영체제: Linux (Ubuntu)
+- 프로그래밍 언어: C
+- 컴파일러: GCC
+- 빌드 도구: GNU Make, GNU ar
+- 라이브러리 형식: .a, .so
 
-## 4. Project Structure
+## 4. 프로젝트 구조
 
 ```text
 libuuidx/
@@ -43,7 +43,7 @@ libuuidx/
 └── README.md
 ```
 
-## 5. API Reference
+## 5. API 설명
 
 ### uuidx_generate
 
@@ -56,15 +56,15 @@ int uuidx_generate(char* output, size_t size);
 
 UUID v4를 생성하여 문자열 형태로 반환합니다.
 
-**Parameters**
-- output: 생성된 UUID를 저장할 버퍼
-- size: 버퍼의 크기 (최소 37바이트)
+**매개변수**
+- `output`: 생성된 UUID를 저장할 버퍼
+- `size`: 버퍼의 크기 (최소 37바이트)
 
-**Return**
+**반환값**
 - 0: 성공
 - -1: 실패
 
-**Example**
+**사용 예제**
 
 ```c
 char uuid[37];
@@ -74,42 +74,42 @@ if (uuidx_generate(uuid, sizeof(uuid)) == 0) {
 }
 ```
 
-## 6. Build Instructions
+## 6. 빌드 및 테스트
 
-### Requirements
+### 필요한 도구
 
-GNU Make, a C11-compatible C compiler, and GNU ar are required. On Ubuntu, install them with:
+GNU Make, C11을 지원하는 C 컴파일러, GNU ar가 필요합니다. Ubuntu에서는 다음 명령으로 설치할 수 있습니다.
 
 ```bash
 sudo apt update
 sudo apt install build-essential -y
 ```
 
-### Build and Test
+### 빌드 및 테스트
 
 ```bash
-make        # Build the static/shared libraries and test executable
-make test   # Build and run the test
-make clean  # Remove generated build files
+make        # 정적/공유 라이브러리와 테스트 프로그램 빌드
+make test   # 테스트 프로그램 빌드 및 실행
+make clean  # 빌드 결과물 삭제
 ```
 
-The build outputs are placed in `build/`:
+빌드 결과물은 `build/` 디렉터리에 생성됩니다.
 
-- `build/libuuidx.a`: static library
-- `build/libuuidx.so`: shared library
-- `build/test`: test executable
-- `build/runtime`: runtime dynamic-loading example
+- `build/libuuidx.a`: 정적 라이브러리
+- `build/libuuidx.so`: 공유 라이브러리
+- `build/test`: 테스트 프로그램
+- `build/runtime`: 런타임 동적 로딩 예제 프로그램
 
-### Runtime Dynamic Loading
+### 런타임 동적 로딩
 
-The runtime example uses `dlopen()` and `dlsym()` to load the shared library:
+런타임 예제는 `dlopen()`과 `dlsym()`을 사용해 공유 라이브러리를 불러옵니다.
 
 ```bash
 make
 ./build/runtime
 ```
 
-## 7. Example Output
+## 7. 실행 결과 예시
 
 ```text
 Generated UUID: 550e8400-e29b-41d4-a716-446655440000
@@ -117,7 +117,7 @@ Generated UUID: 550e8400-e29b-41d4-a716-446655440000
 
 ※ 위 UUID는 출력 형식을 보여주기 위한 예시입니다.
 
-## 8. Implementation Details
+## 8. 구현 방식
 
 UUID v4는 난수 기반 UUID 생성 방식입니다.
 
@@ -129,18 +129,16 @@ UUID는 총 128비트(16바이트)로 구성되며, UUID v4와 Variant 규격에
 xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
 ```
 
-## 9. Author
+## 9. 작성자
 
-- Project Name: libuuidx
-- Author: JungSeokHyeon
-- Course: System Programming
-- Language: C
-- Platform: Linux (Ubuntu)
+- 프로젝트명: libuuidx
+- 작성자: JungSeokHyeon
+- 과목: 시스템 프로그래밍
+- 언어: C
+- 플랫폼: Linux (Ubuntu)
 
-## 10. License
+## 10. 라이선스
 
-This project is licensed under the MIT License.
+이 프로젝트는 MIT 라이선스를 따릅니다.
 
-You are free to use, modify, distribute, and reuse this software, including for commercial purposes, provided that the original copyright notice and permission notice are included.
-
-See the [LICENSE](LICENSE) file for the full license text.# libuuidx
+저작권 표시와 허가 안내를 포함하는 조건으로, 상업적 이용을 포함해 소프트웨어를 사용, 수정, 배포할 수 있습니다. 자세한 내용은 [LICENSE](LICENSE) 파일을 참고하세요.
